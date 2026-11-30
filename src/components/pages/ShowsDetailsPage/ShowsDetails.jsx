@@ -46,7 +46,7 @@ import {
   getAuthToken,
   secret_key,
 } from "../../../assets/constant/index.jsx";
-import ShowsDetailsIcons from "./ShowsDetailsIcons.jsx";
+import DetailsHero from "../Detailspage/DetailsHero.jsx";
 import {
   addWatchlater,
   deletewaterlateritem,
@@ -203,6 +203,11 @@ const ShowsDetails = () => {
         NavType: "",
         alt: "",
       },
+      {
+        name: "Recommended",
+        NavType: "",
+        alt: "",
+      },
     ],
   ];
 
@@ -344,7 +349,7 @@ const ShowsDetails = () => {
       }
     }
     else if (data.name === "Recommended") {
-      navigate(`/recommended/${details?.title}/${details?.catalog_object?.friendly_id}/${details?.friendly_id}/${details?.genres?.join(", ")}`)
+      navigate(`/recommended/${encodeURIComponent(details?.title || "NA")}/${details?.catalog_object?.friendly_id}/${details?.friendly_id}/${encodeURIComponent(details?.genres?.join(", ") || "NA")}`)
     }
     else if (data.title === "Watch Now") {
       if ((localStorage.getItem("session_id") == undefined ||
@@ -497,85 +502,16 @@ const ShowsDetails = () => {
           }
 
         </div>
+        <div className="dh-shade" />
         <div className="parent-container">
-          <div className="banner-detailspage-container">
-            {detailsPageData?.title_image_display == true ? (
-              <img
-                className="banner-img"
-                src={detailsPageData?.tv_banner_title_image}
-                alt=""
-              />
-            ) : (
-              <h1 className="banner-title">{detailsPageData?.display_title}</h1>
-            )}
-          </div>
-          <div className="banner-head">
-            <div
-              className="banner-detailspage-description-container"
-              style={{ height: "auto" }}
-            >
-              {/* <p className="banner-captions">
-                {processCaption(detailsPageData)}
-              </p> */}
-              <div className="banner-description">
-                {detailsPageData?.short_description}
-              </div>
-              {/* {!!detailsPageData?.is_original &&
-                detailsPageData?.is_original === "Yes" ? (
-                <div className="exclusive-container">
-                  <div className="exclusive-gradient"></div>
-
-                  <h1 className="etv-win-exclusive">ETV Win Exclusive</h1>
-                </div>
-              ) : (
-                ""
-              )} */}
-            </div>
-          </div>
-
-          <hr className="hrline" />
-
-          <div className="movie-icons">
-            {buttonarray.map((each, i) => {
-              // console.log(each, "each");
-              return (
-                <>
-                  {i == 0 ? (
-                    <div className="space-detailspageicons" >
-                      {each.map((each) => (
-                        <ShowsDetailsIcons
-                          data={each}
-                          index={i}
-                          details={detailsPageData}
-                          onEnterPress={() =>
-                            enterPress(detailsPageData, each)
-                          }
-                          enterPress={enterPress}
-                        />
-                      ))}
-                    </div>
-                  ) : (
-                    <div className="space-detailspageicons">
-                      {each.map((each) => (
-                        <ShowsDetailsIcons
-                          data={each}
-                          index={i}
-                          details={detailsPageData}
-                          onEnterPress={() =>
-                            enterPress(detailsPageData, each)
-                          }
-                          enterPress={enterPress}
-                        // onClick={()=>enterPress(detailspage, each)}
-                        />
-                      ))}
-                    </div>
-                  )}
-                </>
-              );
-            })}
-          </div>
+          <DetailsHero
+            item={detailsPageData}
+            title={detailsPageData?.display_title || detailsPageData?.title}
+            buttons={buttonarray.flat()}
+            myListAdded={!!waterlaterToggle}
+            onButtonPress={(button) => enterPress(detailsPageData, button)}
+          />
         </div>
-
       </div>
 
       {addwaterlatertoast.addwatchlatertoast && (
