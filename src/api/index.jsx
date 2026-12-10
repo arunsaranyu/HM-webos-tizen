@@ -73,8 +73,7 @@ export const relatedData = () => API.get(`/catalogs/shows/items/alitho-all-in-on
 
 export const moviesRecommend = (data) => API.get(`/catalogs/${data.catalog_object_friendly_id}/items/${data?.friendly_id}/related.gzip?item_language=eng&region=${localStorage.getItem("region")}&auth_token=${getAuthToken()}&genres=${data?.genres}`)
 
-
-
+export const recommend = (data) => API.get(`/catalogs/${data.catalog_object_friendly_id}/items.gzip?genre=${data.genres}&page=0&page_size=100&pagination=true&language_code=en&platform_type=tvapps&status=published&auth_token=${getAuthToken()}&region=${localStorage.getItem("region")}`)
 
 export const landingData = (link) => API.get(`/catalog_lists/${link.link}.gzip?region=${localStorage.getItem("region")}&auth_token=${getAuthToken()}&page=0&page_size=${link.page_size}&pagination=true`)
 export const updateLandingData = (data) => API.get(`/catalog_lists/${data.homelink}.gzip?region=${localStorage.getItem("region")}&auth_token=${getAuthToken()}&page=${data.count}&page_size=5&pagination=true`)

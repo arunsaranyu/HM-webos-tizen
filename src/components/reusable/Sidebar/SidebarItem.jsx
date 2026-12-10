@@ -3,6 +3,14 @@ import React, { useEffect } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { activeIndexSidebar, sidebarToggleFalse } from '../../../redux/reducer/landingReducer.jsx'
 import { sidebarFocused } from '../../../redux/reducer/sidebarReducer.jsx'
+import { SIDEBAR_FALLBACK_ICON } from '../../../helper/sidebarIcons.js'
+
+// A broken or missing image URL shows the default icon instead of a blank space
+const useFallbackIcon = (e) => {
+  if (e.currentTarget.dataset.fallback) return
+  e.currentTarget.dataset.fallback = '1'
+  e.currentTarget.src = SIDEBAR_FALLBACK_ICON
+}
 
 
 const SidebarItem = (props) => {
@@ -46,10 +54,11 @@ const focusedDiv = {
 
   return (
     <div  onClick={handleClick}className='item' ref={ref} >
-      {index == active ? <img  style={{ background: 'linear-gradient(to bottom, #242424, #F5841F)'}}className={sidebartoggole ? "margin-left" : ""} src={route.focusedImg} alt="" /> :
+      {index == active ? <img  style={{ background: 'linear-gradient(to bottom, #242424, #F5841F)'}}className={sidebartoggole ? "margin-left" : ""} src={route.focusedImg} alt="" onError={useFallbackIcon} /> :
         <img className={sidebartoggole ? "margin-left" : ""}  src={focused ? route.sidebarImage.focused : route.sidebarImage.notFocused} alt="" 
           onMouseOver={e => (e.currentTarget.src = route.sidebarImage.focused)}
           onMouseOut={e => (e.currentTarget.src = route.sidebarImage.notFocused)}
+          onError={useFallbackIcon}
            style={focused?{backgroundColor:'#3E3E3E'}:{}}
          
         />}

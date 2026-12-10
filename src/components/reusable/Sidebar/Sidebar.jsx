@@ -31,6 +31,7 @@ import openmenulineargradient from "../../../assets/images/open_lineargradient.p
 import logo from "../../../assets/images/logo.png"
 import { setEmptySearch } from '../../../redux/reducer/SearchReducer.jsx'
 import { sidebarFocused } from '../../../redux/reducer/sidebarReducer.jsx'
+import { getSidebarIcons } from '../../../helper/sidebarIcons.js'
 const Sidebar = (props) => {
     const [activeIndex, setactiveIndex] = useState(1)
     const location = useLocation()
@@ -80,11 +81,12 @@ const Sidebar = (props) => {
             })
 
             data?.map((each) => {
+                const icons = getSidebarIcons(each)
                 staticMenu.push({
                     navTo: `/${each.home_link}`,
-                    sidebarImage: { focused: each?.thumbnails?.l_medium?.url, notFocused: each?.thumbnails?.l_medium?.url },
+                    sidebarImage: { focused: icons.focused, notFocused: icons.normal },
                     navType: `${each.home_link}`,
-                    focusedImg: each?.thumbnails?.l_medium?.url,
+                    focusedImg: icons.active,
                     title: `${each.display_title}`,
                     alt: '',
                 })

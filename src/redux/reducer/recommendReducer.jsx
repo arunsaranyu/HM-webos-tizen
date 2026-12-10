@@ -16,10 +16,11 @@ const initialState = {
 //     }
 // })
 export const getRecommendmovies = createAsyncThunk("recommend/getcommend", async (link) => {
-   
-   
+
+
     try {
-        const { data } = await api.moviesRecommend(link)
+        console.log(link, 'link')
+        const { data } = await api.recommend(link)
         return data.data
     } catch (error) {
 
