@@ -426,7 +426,19 @@ const Landing = () => {
                     <div className='bottom-gradient'></div>
 
 
-                    <div className='poster2' style={backgroundStyle}></div>
+                    {/* Same as details page: play the preview if available, otherwise show the image */}
+                    {bannerData?.preview_url && trailerPlaying ? (
+                        <BannerPlayer
+                            videoUrl={bannerData?.preview_url}
+                            posterUrl={backgroundImg}
+                            onTimeUpdate={handleTimeUpdate}
+                            onEnded={handleEnded}
+                            layout={layout}
+                            muted={false}
+                        />
+                    ) : (
+                        <div className='poster2' style={backgroundStyle}></div>
+                    )}
 
 
                 </div>

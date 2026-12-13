@@ -14,6 +14,9 @@ import NoData from "../../reusable/NoData/NoData.jsx";
 import Popup from "../../../helper/Popup.jsx";
 import nodatafound from "../../../assets/images/nodatafound.png";
 import ItemCaption from "../../reusable/ItemCaption/ItemCaption.jsx";
+import RecommendItem from "./RecommendItem.jsx";
+import { contentDetails } from "../../../redux/reducer/detailsReducer.jsx";
+import "./Recommend.scss";
 
 const Recommend = () => {
   const dispatch = useDispatch();
@@ -70,6 +73,29 @@ const Recommend = () => {
     };
   }
 
+  // Open the item's details page (same routes as the Card component)
+  const openDetails = (item) => {
+    dispatch(contentDetails(item));
+    const cat = item?.catalog_object?.friendly_id;
+    if (item?.theme == "show") {
+      const ep = item?.last_episode;
+      if (ep) dispatch(contentDetails(ep));
+      navigate(`/showsdetails/${item.theme}/${cat}/${item?.friendly_id}/${ep ? ep.content_id : item?.content_id}/${ep ? ep.catalog_id : item?.catalog_id}`);
+    } else if (item?.theme == "show_episode" || item?.theme == "episode") {
+      const showId = item?.show_object?.friendly_id || cat;
+      navigate(`/showsdetails/${item.theme}/${showId}/${item?.friendly_id}/${item?.content_id}/${item?.catalog_id}`);
+    } else {
+      navigate(`/moviesdetails/${item?.theme}/${cat}/${item?.friendly_id}/${item?.content_id}/${item?.catalog_id}`);
+    }
+  };
+
+  // Keep the focused card in view
+  const onItemFocus = useCallback((layout) => {
+    if (ref.current && layout?.node) {
+      ref.current.scrollTop = Math.max(0, layout.node.offsetTop - ref.current.offsetTop - 90);
+    }
+  }, [ref]);
+
   const onSubmit = (confirm) => {
     navigate(-1)
   };
@@ -89,76 +115,20 @@ const Recommend = () => {
           onSubmit={onSubmit}
         />
       ) : (
-        <div className="main-card">
-          <div></div>
-          <div></div>
-          {bannerData?.access_control?.is_free == false ? (
-            <img className="premium-tag-player" src={tag_premium} alt="" />
-          ) : (
-            ""
-          )}
-          <div className="background-container-fullscreen">
-            <div className="poster" style={backgroundStyle}>
-              {/* <Player playerType="live-banner" /> */}
-            </div>
+        <div className="main-card rec-page" style={{ marginLeft: "0" }}>
+          <div className="rec-heading">
+            <h1>Recommended</h1>
+            <p>of {display_title}</p>
           </div>
-          {/* <div className='home-background-container'>
-                { /** videoUrl needs to be updated dynamically */}
-          {/* <BannerPlayer
-                    videoUrl={'http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4'}
-                    posterUrl={backgroundImg}
-                    onTimeUpdate={handleTimeUpdate}
-                    onEnded={handleEnded}
-                /> */}
-          {/* </div> */}
-          <div className="parent-container">
-            <div className="banner-container">
-              {bannerData?.title_image_display == true ? (
-                <img
-                  className="banner-img"
-                  src={bannerData?.title_image}
-                  alt=""
-                />
-              ) : (
-                <h1 className="banner-title">{bannerData?.title}</h1>
-              )}
-              <div className="banner-description-container">
-                {/* <p className="banner-captions">{ItemCaption(bannerData)}</p> */}
-                <div className="banner-description">
-                  {bannerData?.short_description}
-                </div>
-                {/* {bannerData?.is_original &&
-                bannerData?.is_original === "Yes" ? (
-                  <div className="exclusive-container">
-                    <div className="exclusive-gradient"></div>
-
-                    <h1 className="etv-win-exclusive">ETV Win Exclusive</h1>
-                  </div>
-                ) : (
-                  ""
-                )} */}
-              </div>
-            </div>
-
-            {!!recommendData && (
-              <div className="content-container" ref={ref}>
-                <Card
-                  index={"0"}
-                  key={""}
-                  title={`Recommended - ${display_title}`}
-                  data={recommendData}
-                  layout={""}
-                  onFocus={onRowFocus}
-                  from={"recommend"}
-                  friendly_id={""}
-                  homelink={""}
-                  count={""}
-                  length={dataFilter?.items?.length}
-                  updateCount={updateCount}
-                  multiplier={multiplier}
-                />
-              </div>
-            )}
+          <div className="rec-list" ref={ref}>
+            {(recommendData?.items || []).map((item, i) => (
+              <RecommendItem
+                key={item?.content_id || i}
+                item={item}
+                onFocus={onItemFocus}
+                onEnterPress={() => openDetails(item)}
+              />
+            ))}
           </div>
         </div>
       )}

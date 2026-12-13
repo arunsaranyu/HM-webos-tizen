@@ -28,7 +28,7 @@ import { activeIndexSidebar, sidebarToggleFalse, sidebarToggleTrue } from '../..
 import Profile from './Profile.jsx'
 
 import openmenulineargradient from "../../../assets/images/open_lineargradient.png"
-import logo from "../../../assets/images/logo.png"
+import logo from "../../../assets/images/HMlogo.png"
 import { setEmptySearch } from '../../../redux/reducer/SearchReducer.jsx'
 import { sidebarFocused } from '../../../redux/reducer/sidebarReducer.jsx'
 import { getSidebarIcons } from '../../../helper/sidebarIcons.js'

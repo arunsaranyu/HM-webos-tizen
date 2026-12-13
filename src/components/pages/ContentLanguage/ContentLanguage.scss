@@ -1,0 +1,139 @@
+@import "../../../assets/css/function.scss";
+@import "../../../assets/css/constant.scss";
+
+/* Same type scale as Settings / My Profile: titles euclid-bold, text euclid-regular 27px (18px on 1280 screens) */
+.cl-page {
+    display: flex;
+    padding: 147px 0 0 170px;
+    font-family: $font-family-regular;
+}
+
+.cl-title {
+    width: 520px;
+    margin: 0;
+    @include h0_fullhd_display_title();
+    font-family: $font-family-bold;
+    font-weight: normal;
+    color: $static_title_color;
+}
+
+.cl-panel {
+    display: flex;
+    flex-direction: column;
+    width: 360px;
+}
+
+.cl-subtitle {
+    margin: 10px 0 30px;
+    font-size: 27px;
+    letter-spacing: 1.09px;
+    color: $static_title_color;
+}
+
+.cl-option {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 12px 18px;
+    margin-bottom: 10px;
+    border-radius: 6px;
+    font-size: 27px;
+    letter-spacing: 1.09px;
+    line-height: 1.3;
+    color: $display_title_color;
+}
+
+.cl-box {
+    position: relative;
+    width: 26px;
+    height: 26px;
+    box-sizing: border-box;
+    border: 3px solid #3D8BEA;
+    border-radius: 4px;
+    flex-shrink: 0;
+}
+
+.cl-box.cl-checked {
+    background: #3D8BEA;
+}
+
+.cl-box.cl-checked::after {
+    content: "";
+    position: absolute;
+    left: 6px;
+    top: 1px;
+    width: 6px;
+    height: 13px;
+    border: solid #FFFFFF;
+    border-width: 0 3px 3px 0;
+    transform: rotate(45deg);
+}
+
+.cl-actions {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 50px;
+}
+
+.cl-button {
+    padding: 12px 24px;
+    border-radius: 6px;
+    font-size: 27px;
+    letter-spacing: 1.08px;
+    color: $display_title_color;
+}
+
+.cl-focused {
+    background: #CFE33B;
+    color: #1C1D33;
+}
+
+@media screen and (max-width: 1300px) {
+    .cl-page {
+        padding: 98px 0 0 113px;
+    }
+
+    .cl-title {
+        width: 347px;
+        @include h0_hd_display_title();
+    }
+
+    .cl-panel {
+        width: 240px;
+    }
+
+    .cl-subtitle {
+        margin: 7px 0 20px;
+        font-size: 18px;
+    }
+
+    .cl-option {
+        gap: 16px;
+        padding: 8px 12px;
+        margin-bottom: 7px;
+        font-size: 18px;
+    }
+
+    .cl-box {
+        width: 18px;
+        height: 18px;
+        border-width: 2px;
+    }
+
+    .cl-box.cl-checked::after {
+        left: 4px;
+        top: 0;
+        width: 4px;
+        height: 9px;
+        border-width: 0 2px 2px 0;
+    }
+
+    .cl-actions {
+        margin-top: 34px;
+    }
+
+    .cl-button {
+        padding: 8px 16px;
+        font-size: 18px;
+    }
+}

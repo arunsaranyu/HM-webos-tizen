@@ -39,6 +39,18 @@ export const session_text = "session"
 
 export const version = "1.0.0";
 // export const  region=localStorage.getItem("region")
-export const item_language = "eng"
+// item_language for API calls = the languages picked on the Content Language page,
+// in the website's format: lowercase, comma-separated, e.g. "english,hindi,khasi,garo,pnar-jaintia".
+// Read on every call so a change on that page applies to the next request.
+const ALL_CONTENT_LANGUAGES = ["english", "hindi", "khasi", "garo", "pnar-jaintia"];
+export const getItemLanguage = () => {
+  try {
+    const saved = JSON.parse(localStorage.getItem("content_languages") || "null");
+    if (Array.isArray(saved) && saved.length) {
+      return saved.map((l) => String(l).trim().toLowerCase().replace(/\s+/g, "-")).join(",");
+    }
+  } catch (e) { /* ignore and use all languages */ }
+  return ALL_CONTENT_LANGUAGES.join(",");
+};
 export const secret_key = "";
 export const session_Id = localStorage.getItem("session_id");

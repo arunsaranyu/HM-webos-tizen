@@ -11,6 +11,9 @@ import SettingsCard from "./SettingsCard.jsx";
 import { useNavigate } from "react-router-dom";
 import refundIcons from "../../../assets/images/icon_refundPolicy.svg"
 import about_us from "../../../assets/images/about_us.png"
+import languageIcon from "../../../assets/images/icon_language.svg";
+import playlistIcon from "../../../assets/images/icon_playlist.svg";
+import helpIcon from "../../../assets/images/icon_info.png";
 import {
   FocusContext,
   useFocusable,
@@ -53,67 +56,18 @@ const Settings = () => {
 
   }, [siginReducer])
 
+  // Settings menu: only these options, in this order
+  const isLoggedIn = localStorage.getItem("session_id") !== null && localStorage.getItem("session_id") !== undefined;
   const settingCard = [
-    {
-      Icon: plans,
-      Name: "Plans",
-      to: "plans",
-    },
-    {
-      Icon: termsIcon,
-      Name: "Terms and Conditions",
-      to: "terms-and-conditions",
-    },
-    {
-      Icon: privacyIcon,
-      Name: "Privacy Policy",
-      to: "privacy-policy",
-    },
-    {
-      Icon: about_us,
-      Name: "About Us",
-      to: "about-us",
-    },
-    {
-      Icon: refundPolicyIcon,
-      Name: "Refund Policy",
-      to: "refund-policy",
-    },
-    {
-      Icon: contactUsIcon,
-      Name: "Contact Us",
-      to: "contact-us",
-    },
-
-
+    { Icon: profile, Name: "My Profile", to: "profile" },
+    { Icon: languageIcon, Name: "Content Language", to: "content-language" },
+    { Icon: Watchlist, Name: "My List", to: "watchlater" },
+    { Icon: playlistIcon, Name: "My Playlists", to: "playlists" },
+    { Icon: helpIcon, Name: "Help", to: "help" },
+    isLoggedIn
+      ? { Icon: logout, Name: "Logout", to: "Login" }
+      : { Icon: logout, Name: "Login", to: "activate" },
   ];
-
-  if (localStorage.getItem("session_id") !== null && localStorage.getItem("session_id") !== undefined) {
-    settingCard.unshift({
-      Icon: profile,
-      Name: "My Profile",
-      to: "profile",
-    })
-    settingCard.push({
-      Icon: logout,
-      Name: "Logout",
-      to: "Login",
-    },)
-
-    settingCard.splice(2, 0, {
-      Icon: Watchlist,
-      Name: "My List",
-      to: "watchlater",
-    },)
-  }
-  else if (localStorage.getItem("session_id") === null) {
-
-    settingCard.unshift({
-      Icon: logout,
-      Name: "Login",
-      to: "activate",
-    })
-  }
 
 
   const onClickOfLogout = (button) => {
@@ -158,7 +112,7 @@ const Settings = () => {
       navigate('/activate')
 
     }
-    else if (card.Name === 'My Profile') {
+    else if (card.Name === 'My Profile' || card.Name === 'My List' || card.Name === 'My Playlists') {
       const sessionId = localStorage.getItem("session_id");
       if (sessionId !== null && sessionId !== undefined && sessionId !== "") {
         navigate(`/${card.to}`)
@@ -244,7 +198,7 @@ const Settings = () => {
                   </div>
                 </div>
               </div>
-              <h1 class="versionclass">Version:1.1.0</h1>
+              <h1 class="versionclass">Version:1.0.0</h1>
             </div>
           </div>
 

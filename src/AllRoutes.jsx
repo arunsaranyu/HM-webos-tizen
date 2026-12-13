@@ -33,6 +33,9 @@ import ExitAlert from "./components/pages/ExitAlert/ExitAlert.jsx";
 import StaticReusable from "./components/reusable/StaticReusable/StaticReusable.jsx";
 // import InstaPlayerBanner from "./components/pages/PlayerBanner/PlayerBanner.jsx";
 import DeletePage from "./components/pages/AlertsPage/DeletePage.jsx";
+import ContentLanguage from "./components/pages/ContentLanguage/ContentLanguage.jsx";
+import Help from "./components/pages/Help/Help.jsx";
+import MyPlaylists from "./components/pages/MyPlaylists/MyPlaylists.jsx";
 import SeasonsSeeAll from "./components/pages/SeasonsSeeAll/SeasonsSeeAll.jsx";
 import LivePlayer from "./components/pages/Player/LivePlayer.jsx"
 import Catalog from "./components/pages/Catalog/Catalog.jsx";
@@ -71,6 +74,9 @@ const AllRoutes = (props) => {
         <Route path="/StaticPage/:page" element={<StaticPage />} />
         <Route path="/plans" element={<Subscribe />} />
         <Route path="/profile" element={<UserDetails />} />
+        <Route path="/content-language" element={<ContentLanguage />} />
+        <Route path="/help" element={<Help />} />
+        <Route path="/playlists" element={<MyPlaylists />} />
         {/* <Route path="/chooseprofile" element={<Profile />} /> */}
         {/* <Route path="/createprofile" element={<CreateProfile />} />
         <Route path="/editprofile/:id" element={<EditProfile />} /> */}

@@ -36,6 +36,7 @@ const UserDetails = () => {
   const errormessagestaus = useSelector((state) => state?.login?.errorstatus);
   const firstIndexValue = useSelector((state) => state?.landing?.firstIndex);
 
+  console.log(userData, 'userData from profiles')
   const getActivePlan = (sub) => {
     if (!sub) return null;
     const targets = [sub, sub?.data].filter(Boolean);
@@ -108,6 +109,15 @@ const UserDetails = () => {
         .replace(/(\w+) (\d+), (\d+)/, (_, month, day, year) => `${parseInt(day)} ${month} ${year}`);
     } catch (e) {
       return "NA";
+    }
+  };
+
+  const profileButtons = [{ text: "GO BACK" }, { text: "DELETE MY ACCOUNT" }];
+  const onProfileButton = (each) => {
+    if (each.text === "DELETE MY ACCOUNT") {
+      navigate("/deleteaccount");
+    } else {
+      navigate(-1);
     }
   };
 
@@ -201,38 +211,23 @@ const UserDetails = () => {
           >
             <div>
               <div className="user-input-container">
-                <p style={{ color: "#FFFFFFDD" }}>Account Details</p>
-                <p>
-                  <label>Name</label> :{" "}
-                  {userData?.firstname ? userData.firstname : "NA"}
-                </p>
-                <p>
-                  <label>Mobile Number</label> :{" "}
-                  {formatMobile(userData?.mobile_number)}
-                </p>
-                <p>
-                  <label>Email Id</label> :{" "}
-                  {userData?.email_id ? userData.email_id : "NA"}
-                </p>
-                <p>
-                  <label>Age</label> :{" "}
-                  {userData?.age && userData.age !== 0 ? userData.age : "NA"}
-                </p>
-                <p>
-                  <label>Subscription :</label>{" "}
-                  {userSubscription
-                    ? userSubscription
-                    : (userData?.isUserSubscribed ? "Active Subscription" : "Not Subscribed to any plan")}
-                </p>
+                <p style={{ color: "#FFFFFFDD" }}>Profile Details</p>
+                <p><label>First Name</label>: {userData.firstname}</p>
+                <p><label>Middle Name</label>: {userData.middlename}</p>
+                <p><label>Last Name</label>:{userData.lastname} </p>
+                <p><label>Email</label>: {userData.user_email_id}</p>
+                <p><label>Mobile Number</label>: {userData.mobile_number}</p>
+                <p><label>DOB</label>: {userData.birthdate}</p>
+                <p><label>Gender</label>: {userData.gender}</p>
+                <p><label>Meghalayan Citizen</label>: {userData.meghalayan_citizen ? "Yes" : "NO"}</p>
+                <p><label>Government Identity Proof</label>:{userData.doc_status == "uploaded" ? "Yes" : "No"} </p>
+              </div>
 
-
-                <p>
-                  <label>Expires on :</label>{" "}
-                  {expiresOn && expiresOn !== "NA"
-                    ? formatExpiryDate(expiresOn)
-                    : "NA"}
-                </p>
-
+              <div className="user-button-continer profile-actions">
+                {profileButtons.map((each) => (
+                  <UserDetailsContent key={each.text} each={each} toggleDeletePopup={onProfileButton} onEnterPress={() => onProfileButton(each)} />
+                ))}
+                <p className="profile-delete-note">Click to delete your<br />Hello Meghalaya Account</p>
               </div>
 
             </div>
