@@ -13,16 +13,9 @@
   @font-face {    
     font-family: 'euclid-bold';
     src: url('./fonts/EuclidCircularBold.ttf');
-  } 
-  body,*{
+  }
+
+ 
+  body{
     font-family: euclid-regular;
   }
- 
-  /* @font-face {    
-    font-family: 'euclid-bold';
-    src: url('./fonts/');
-  }
-
- */
-
-  
